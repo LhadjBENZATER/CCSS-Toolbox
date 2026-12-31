@@ -5,9 +5,11 @@ Hadj Abdelkader Benzater · Version 0.1.0 · MIT
 
 [![MATLAB and Python validation](https://github.com/LhadjBENZATER/CCSS-Toolbox/actions/workflows/validate.yml/badge.svg)](https://github.com/LhadjBENZATER/CCSS-Toolbox/actions/workflows/validate.yml)
 
+[**Explore the phase study**](https://lhadjbenzater.github.io/ccss.html) · [MATLAB File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/185686-ccss-toolbox-cooperative-compressive-spectrum-sensing) · [Software DOI 10.5281/zenodo.25845846](https://doi.org/10.5281/zenodo.25845846)
+
 Run a paired comparison of multivector reduced-set matching pursuit (MRMP) and simultaneous orthogonal matching pursuit (SOMP). Switch leave-one-out virtual data synthesis (VDS) on or off. Inspect the support each method returns before scoring it.
 
-**Start without installing anything.** Open [the phase study](results/CCSS_Phase_Study.html) locally in a modern browser. Select a method, metric and measurement SNR. The offline report reads precomputed results and can export the summary table. No data leave the device.
+**Start without installing anything.** [Run the interactive report online](https://lhadjbenzater.github.io/ccss.html) or open [the offline report](results/CCSS_Phase_Study.html) from the extracted archive. Select a method, metric and measurement SNR. Both versions display precomputed results and can export the summary table.
 
 ![Four-receiver MRMP simulation with aligned and reversed receiver phases](docs/phase-study.png)
 
@@ -76,4 +78,4 @@ for solver in (mrmp, somp):
 - [Trial-level CSV](results/trials.csv), [paired means and standard errors](results/summary.csv), [run manifest](results/manifest.json).
 - [Methods and data dictionary](docs/METHODS.md), [roadmap](docs/ROADMAP.md), [provenance](THIRD_PARTY.md).
 - [MRMP reference project](https://github.com/LhadjBENZATER/Multivector-Redused-set-Matching-Pursuit) and [associated EUSIPCO paper](https://doi.org/10.23919/EUSIPCO63237.2025.11226247).
-- Cite CCSS-Toolbox by its version for the software. See the [MIT license](LICENSE) and the [original solver notice](matlab/+ccss/+reference/LICENSE).
+- For the software, cite Hadj Abdelkader Benzater (2026). *CCSS-Toolbox: Cooperative Compressive Spectrum Sensing in MATLAB and Python* (v0.1.0). Zenodo. [10.5281/zenodo.25845846](https://doi.org/10.5281/zenodo.25845846). See the [MIT license](LICENSE) and the [original solver notice](matlab/+ccss/+reference/LICENSE).
