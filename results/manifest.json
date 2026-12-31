@@ -1,0 +1,38 @@
+{
+  "version": "0.1.0",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "rng": "PCG64 via SeedSequence.spawn",
+  "seed": 20261231,
+  "trials": 100,
+  "n": 128,
+  "m": 64,
+  "k": 6,
+  "receivers": 4,
+  "snr_db": [
+    -15,
+    -10,
+    -5,
+    0,
+    5,
+    10
+  ],
+  "cases": {
+    "aligned": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "balanced": [
+      1,
+      -1,
+      1,
+      -1
+    ]
+  },
+  "bk": 0.65,
+  "a": 0.7,
+  "policy": "top K row energies, ascending row index at ties",
+  "runs": 4800
+}

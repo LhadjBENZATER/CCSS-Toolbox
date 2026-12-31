@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ccss-toolbox"
+version = "0.1.0"
+description = "Paired experiments for cooperative compressive spectrum sensing"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "Hadj Abdelkader Benzater"}]
+
+[project.urls]
+Repository = "https://github.com/LhadjBENZATER/CCSS-Toolbox"
+Issues = "https://github.com/LhadjBENZATER/CCSS-Toolbox/issues"
+dependencies = ["numpy>=1.23"]
+[project.optional-dependencies]
+fixtures = ["scipy>=1.9"]
+[tool.setuptools]
+packages = ["ccss"]
+[tool.setuptools.data-files]
+"share/ccss-toolbox" = ["THIRD_PARTY.md", "matlab/+ccss/+reference/LICENSE"]

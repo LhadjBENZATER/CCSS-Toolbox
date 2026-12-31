@@ -1,0 +1,27 @@
+{
+  "title": "CCSS-Toolbox: Cooperative Compressive Spectrum Sensing in MATLAB and Python",
+  "upload_type": "software",
+  "description": "<p>Reproducible experiments comparing multivector reduced-set matching pursuit (MRMP) and simultaneous orthogonal matching pursuit (SOMP) with and without leave-one-out virtual data synthesis. Includes a shared MATLAB and Python test fixture, an offline report, and a four-receiver study with aligned and opposed phases. The methods use known sparsity. All data are synthetic.</p>",
+  "creators": [
+    {
+      "name": "Benzater, Hadj Abdelkader"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "compressed sensing",
+    "cooperative spectrum sensing",
+    "joint sparse recovery",
+    "MRMP",
+    "virtual data synthesis",
+    "MATLAB",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.23919/EUSIPCO63237.2025.11226247",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
+}

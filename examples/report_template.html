@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCSS-Toolbox • Receiver phase and VDS</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e43;--muted:#506578;--raw:#4c56ac;--mix:#00796e;--rule:#d6e0e5;--hot:#9e421b}
+body{margin:0;background:#f4f7f8;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header>div{width:min(1140px,92%);margin:auto}
+header{background:#122f41;color:white}
+header>div,.row,.tools,.legend,nav,.pick,.stats{display:flex;align-items:center;gap:16px}
+header>div{height:64px;gap:12px}
+header b{font-size:20px;letter-spacing:-.6px}
+header span{color:#bbe2dd;font:13px monospace}
+header small{margin-left:auto;color:#e2ebed;font-size:14px}
+.row{justify-content:space-between}
+h1{letter-spacing:-1.25px;font-size:clamp(26px,3.8vw,38px);line-height:1.13;margin:7px 0 10px;font-weight:680}
+p{margin:0;color:var(--muted)}
+.over{font-size:11px;letter-spacing:1.85px;color:var(--mix);font-weight:750}
+.intro{margin:29px 0 23px}
+.tools{justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+nav{background:#dae5eb;border-radius:8px;padding:4px;gap:0}
+button,select{font:inherit;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}
+button{background:none;border:0;padding:7px 17px;border-radius:5px}
+button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1634481c}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2779ba}
+select,.export{background:white;border:1px solid #c7d6df;padding:9px 12px;border-radius:7px}
+.export{display:flex;align-items:center;gap:7px}
+.pick{gap:8px;flex-wrap:wrap}
+.legend{color:var(--muted);font-size:13px;gap:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:29px;display:inline-block;border-top:3px dashed var(--raw)}
+.legend .mix{border-top:3px solid var(--mix)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article,details{border:1px solid var(--rule);border-radius:13px;background:#fff}
+article{padding:19px 23px 16px}
+h2{margin:0;font-size:20px;letter-spacing:-.4px}
+article p{font-size:14px;margin-top:2px}
+.phase{display:flex;gap:5px}
+.phase span{width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#dff2ef;color:#00665f;font:600 16px Arial}
+.phase .neg{background:#fbe8dc;color:#96431b}
+.plot{display:block;width:100%;margin:12px 0 2px;overflow:visible;cursor:crosshair}
+.plot text{font:13px sans-serif;fill:#526779}
+.stats{border-top:1px solid #e1e7eb;padding-top:12px;justify-content:space-between;gap:6px}
+.stats small{display:block;color:var(--muted);font-size:13px}
+.stats strong{display:block;font:600 25px/1.35 ui-monospace,"Courier New",monospace;letter-spacing:-1px}
+.stats div:first-child strong{color:var(--raw)}
+.stats div:nth-child(2) strong{color:var(--mix)}
+.se{font-size:12px;color:var(--muted);margin-top:6px}
+.controls{padding:14px 0;display:flex;gap:15px;align-items:center;justify-content:center;flex-wrap:wrap}
+#steps{display:flex;gap:3px}
+#steps button{min-width:44px;padding:6px 10px}
+#steps button[aria-pressed=true]{color:white;background:var(--ink)}
+.note{padding:13px 18px;border-left:3px solid var(--mix);background:#e4f1f1;color:#1d464d;font-size:14px}
+details{padding:13px 18px;margin:15px 0}
+summary{cursor:pointer;font-weight:650}
+details p{margin:10px 0;font-size:14px}
+a{color:var(--mix)}
+footer{color:var(--muted);font-size:12px;padding:2px 0 26px}
+@media(max-width:870px){.grid{grid-template-columns:1fr}.tools .legend{order:3;width:100%}.phase span{width:20px;height:20px}.intro{margin:22px 0 16px}article{padding:16px}.export{padding:9px 12px}header small{font-size:12px}}
+@media(max-width:550px){header small{display:none}header>div{height:52px}.pick{width:100%;justify-content:space-between}.tools .legend{width:auto}button{padding:7px 12px}.stats strong{font-size:20px}.stats small{font-size:12px}.row{gap:4px}h2{font-size:17px}#steps button{padding:7px 6px;min-width:38px}.controls{gap:6px}select{max-width:49%}.intro p{font-size:14px}article p{font-size:13px}}
+@media print{header{background:white;color:black}header small,header span{color:#333}.export{display:none}.grid{grid-template-columns:1fr 1fr}body{background:white}main{width:97%}article{break-inside:avoid;padding:12px}.stats strong{font-size:16px}.stats small{font-size:11px}.phase{display:none}}
+</style>
+</head>
+<body><header><div>
+<svg width="38" height="33" viewBox="0 0 38 33" aria-hidden="true"><path d="M3 26v-5m8 5V12m8 14V4m8 22V16m8 10V8" stroke="#69e2c5" stroke-linecap="round" stroke-width="4"/></svg>
+<b>CCSS-Toolbox</b><span id="tag"></span><small>Hadj Abdelkader Benzater</small></div></header>
+<main>
+<div class="intro"><div class="over">SYNTHETIC STUDY &nbsp; / &nbsp; 01</div>
+<h1>How receiver phase changes the effect of VDS</h1>
+<p>Virtual data synthesis (VDS) replaces each receiver’s measurements with the mean of the other three. What happens when their phases differ?</p></div>
+<div class="tools">
+<div class="pick"><nav aria-label="Recovery method"><button data-method="MRMP" aria-pressed="true">MRMP</button><button data-method="SOMP" aria-pressed="false">SOMP</button></nav>
+<select id="metric" aria-label="Metric"><option value="f1">Bin F1 score</option><option value="exact">Exact recovery</option><option value="pf">False-positive rate</option><option value="union_size">Raw support size</option><option value="iterations">Iterations</option></select></div>
+<div class="legend"><span><i></i>Original</span><span><i class="mix"></i>With VDS</span></div>
+<button class="export" id="export" title="Download all 24 aggregate rows"><svg width="15" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Summary CSV</button></div>
+<div class="grid" id="cards"></div>
+<div class="controls"><b>Measurement SNR (dB)</b><div id="steps" role="group" aria-label="Measurement signal-to-noise ratio"></div></div>
+<p class="note" id="note" aria-live="polite"></p>
+<details><summary>Experiment design, assumptions and source code</summary>
+<p id="scenario"></p>
+<p>Both methods process the same samples. MRMP uses the published MATLAB reference logic with a pool factor of 0.65 and admission threshold of 0.70. SOMP selects one bin at a time by the ℓ₂ norm of the correlations. This report displays precomputed Python results. Lines connect the six tested values.</p>
+<p>Each method reports the six highest-energy rows. With six occupied bins, precision, recall and F1 coincide. False-positive rate is the fraction of unoccupied bins selected. Exact recovery requires all six bins. Raw support size counts distinct nonzero rows before the reporting rule. The paired standard error (SE) is the sample standard deviation of the within-trial change divided by the square root of the trial count.</p>
+<p>Independent receiver noise with equal variance becomes correlated after mixing. The expected per-channel SNR shift is +4.77 dB for equal phase and −4.77 dB for the balanced case. These shifts are analytical. They do not imply equal changes in F1. The phase patterns are two controlled extremes.</p>
+<p><a href="https://github.com/LhadjBENZATER/Multivector-Redused-set-Matching-Pursuit">Original MATLAB solver</a> &nbsp; <a href="https://doi.org/10.23919/EUSIPCO63237.2025.11226247">EUSIPCO 2025 paper</a></p>
+</details>
+<footer id="foot"></footer></main>
+<script>
+const data=@@DATASET@@, meta=@@MANIFEST@@;
+const $=id=>document.getElementById(id), grid=meta.snr_db;
+let method="MRMP", metric="f1", point=2;
+const scenarios=["aligned","balanced"],names=["Aligned receivers","Two phase reversals"],descriptions=["The same signal reaches all four receivers.","Two signals have the opposite sign."];
+$("tag").textContent="v"+meta.version;
+$("scenario").textContent=meta.trials+" paired trials per SNR. Each draws a real Gaussian 64 × 128 sensing matrix with normalized columns and six random active bins with unit amplitudes and random phases. The same dictionary, base signal and complex noise draw are reused across SNRs, methods and phase cases within a trial. SNR uses expected noise power after compression. Seed "+meta.seed+".";
+$("foot").textContent="Hadj Abdelkader Benzater   /   "+meta.runs.toLocaleString('en-US')+" synthetic recoveries   /   "+meta.trials+" paired trials per SNR   /   128 bins, 64 measurements, 4 receivers";
+function el(t,attrs,parent,txt){const x=document.createElementNS("http://www.w3.org/2000/svg",t);for(let k in attrs)x.setAttribute(k,attrs[k]);if(txt!==undefined)x.textContent=txt;parent.appendChild(x);return x;}
+function chart(svg,rows){
+ const w=500,h=250,x=i=>48+i*85,top=14,bottom=207;
+ const max={f1:1,exact:1,pf:.05,iterations:6,union_size:10}[metric],y=v=>bottom-v*(bottom-top)/max;
+ for(let j=0;j<=5;j++){
+  let v=j*max/5;el("line",{x1:48,y1:y(v),x2:473,y2:y(v),stroke:"#dbe5e9"},svg);
+  el("text",{x:39,y:y(v)+4,"text-anchor":"end"},svg,v.toFixed(metric==="pf"?2:max===10?0:1));
+ }
+ el("line",{x1:x(point),y1:top,x2:x(point),y2:bottom,stroke:"#81969f","stroke-dasharray":"3 3"},svg);
+ grid.forEach((n,i)=>el("text",{x:x(i),y:229,"text-anchor":"middle",style:i===point?"font-weight:bold;fill:#122f41":""},svg,n));
+ ["raw","vds"].forEach((s,k)=>{
+   const color=k?"#00796e":"#4c56ac";
+   let pts=rows.map((r,i)=>[x(i),y(r[metric+"_"+s])]);
+   el("polyline",{points:pts.map(p=>p.join(",")).join(" "),stroke:color,fill:"none","stroke-width":3,"stroke-linejoin":"round","stroke-dasharray":k?"none":"7 5"},svg);
+   pts.forEach(([cx,cy],i)=>{let dot=el("circle",{cx,cy,r:i===point?6:3.2,fill:k?color:"#fff",stroke:color,"stroke-width":2},svg);
+   el("title",{},dot,grid[i]+" dB, "+(k?"with VDS":"original")+" "+fmt(rows[i][metric+"_"+s]));});
+ });
+ svg.onclick=e=>{const b=svg.getBoundingClientRect();point=Math.max(0,Math.min(5,Math.round(((e.clientX-b.left)*w/b.width-48)/85)));draw()};
+}
+function fmt(v){return v.toFixed(metric==="pf"?4:metric==="iterations"||metric==="union_size"?2:3)}
+function signed(v){return (v>0?"+":v<0?"−":"")+fmt(Math.abs(v))}
+function draw(){
+ $("cards").replaceChildren();
+ document.querySelectorAll("[data-method]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.method===method));
+ document.querySelectorAll("#steps button").forEach((b,i)=>b.setAttribute("aria-pressed",i===point));
+ scenarios.forEach((c,j)=>{
+   const rows=data.filter(r=>r.case===c&&r.solver===method).sort((a,b)=>a.snr_db-b.snr_db),r=rows[point];
+   const sign=meta.cases[c].map(g=>g===1?"<span>+</span>":"<span class='neg'>−</span>").join("");
+   let a=document.createElement("article");
+   a.innerHTML='<div class="row"><h2>'+names[j]+'</h2><div class="phase" aria-hidden="true">'+sign+'</div></div><p>'+descriptions[j]+'</p><svg class="plot" viewBox="0 0 500 250" role="img" aria-label="'+method+' mean '+$("metric").selectedOptions[0].textContent+' by SNR, '+names[j]+'"></svg><div class="stats"><div><small>Original</small><strong>'+fmt(r[metric+"_raw"])+'</strong></div><div><small>With VDS</small><strong>'+fmt(r[metric+"_vds"])+'</strong></div><div><small>Change</small><strong>'+signed(r[metric+"_delta"])+'</strong></div></div><div class="se">'+grid[point]+' dB &nbsp; / &nbsp; Paired SE of change &nbsp; '+fmt(r[metric+"_se"])+'</div>';
+   $("cards").append(a);chart(a.querySelector("svg"),rows);
+ });
+ const desc={f1:"F1 equals detection probability here because both methods report exactly six occupied bins.",exact:"Exact recovery counts trials in which all six true bins are selected.",pf:"A lower false-positive rate is better. Fixed support size ties this rate to recall.",union_size:"MRMP prunes per receiver. The union can contain more than six bins before scoring.",iterations:"Iteration count measures algorithm steps. The cost of each step differs between methods."};
+ $("note").textContent=method+" at "+grid[point]+" dB. "+desc[metric];
+}
+grid.forEach((n,i)=>{let b=document.createElement("button");b.textContent=n;b.onclick=()=>{point=i;draw()};$("steps").append(b)});
+document.querySelectorAll("[data-method]").forEach(b=>b.onclick=()=>{method=b.dataset.method;draw()});
+$("metric").onchange=e=>{metric=e.target.value;draw()};
+$("export").onclick=()=>{let keys=Object.keys(data[0]);let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([[keys,...data.map(r=>keys.map(k=>r[k]))].map(row=>row.join(",")).join("\r\n")],{type:"text/csv"}));a.download="CCSS_summary.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+draw();
+</script>
+</body></html>
