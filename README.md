@@ -7,6 +7,14 @@ Hadj Abdelkader Benzater · Version 0.1.0 · MIT
 
 [**Explore the phase study**](https://lhadjbenzater.github.io/ccss.html) · [MATLAB File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/185686-ccss-toolbox-cooperative-compressive-spectrum-sensing) · [Software DOI 10.5281/zenodo.25845846](https://doi.org/10.5281/zenodo.25845846)
 
+## Companion data and experiments
+
+[Telecommunications Lab](https://lhadjbenzater.github.io/lab.html) · [Benchmark Explorer](https://lhadjbenzater.github.io/benchmark.html) · [CCSS-Benchmark v0.1.0](https://doi.org/10.5281/zenodo.25846617)
+
+The toolbox phase study uses 100 paired synthetic trials per condition. The separate CCSS-Benchmark dataset has 200 held-out trials per condition and includes shared noise, gain errors and I/Q image leakage. Cite the [software](https://doi.org/10.5281/zenodo.25845846) for the solver and the [dataset](https://doi.org/10.5281/zenodo.25846617) for the benchmark results.
+
+## Run the toolbox
+
 Run a paired comparison of multivector reduced-set matching pursuit (MRMP) and simultaneous orthogonal matching pursuit (SOMP). Switch leave-one-out virtual data synthesis (VDS) on or off. Inspect the support each method returns before scoring it.
 
 **Start without installing anything.** [Run the interactive report online](https://lhadjbenzater.github.io/ccss.html) or open [the offline report](results/CCSS_Phase_Study.html) from the extracted archive. Select a method, metric and measurement SNR. Both versions display precomputed results and can export the summary table.
