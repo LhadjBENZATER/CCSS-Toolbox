@@ -1,13 +1,17 @@
 cff-version: 1.2.0
 message: "Please cite the software version used and the associated method paper when relevant."
-title: "CCSS-Toolbox"
+title: "CCSS-Toolbox: Cooperative Compressive Spectrum Sensing in MATLAB and Python"
 type: software
 license: MIT
 repository-code: https://github.com/LhadjBENZATER/CCSS-Toolbox
 authors:
   - family-names: Benzater
     given-names: Hadj Abdelkader
+    orcid: "https://orcid.org/0009-0006-2533-0315"
 version: "0.1.0"
+doi: "10.5281/zenodo.25845846"
+date-released: 2026-12-31
+url: "https://doi.org/10.5281/zenodo.25845846"
 abstract: "MATLAB and Python software for cooperative compressive spectrum sensing, including paired phase experiments with MRMP, SOMP and leave-one-out virtual data synthesis."
 keywords:
   - cooperative spectrum sensing
